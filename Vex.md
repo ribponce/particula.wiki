@@ -31,3 +31,5 @@ The same principle is applied to ‘activate’ particles from a grain simulatio
 
 [Download simple falloff example scene file.](https://github.com/ribponce/particula/blob/0cdd5ae97782f3ac3bd5b01690185a399c6e6362/particula_falloff-from-points_SHARE.hipnc)
 
+[Download grain particle activation scene file.](https://github.com/ribponce/particula/blob/6986c5b39e3b2ac71abe5acaa5dfada2f14eb5c7/particula_grain-particle-activation_SHARE.hiplc)
+
