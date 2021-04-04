@@ -36,9 +36,9 @@ The same principle is applied to ‘activate’ particles from a grain simulatio
 
 ![grains-activ](https://user-images.githubusercontent.com/81909946/113508719-d1391200-9551-11eb-9340-53fc48764837.gif)
 
-[Download simple falloff example scene file.](https://github.com/ribponce/particula/blob/0cdd5ae97782f3ac3bd5b01690185a399c6e6362/particula_falloff-from-points_SHARE.hipnc)
+[Download simple falloff example scene file.](https://github.com/ribponce/particula/blob/71d3cc211ec9899675288598524ac31a1e9007be/files/vex/particula_falloff-from-points_SHARE.hipnc)
 
-[Download grain particle activation scene file.](https://github.com/ribponce/particula/blob/6986c5b39e3b2ac71abe5acaa5dfada2f14eb5c7/particula_grain-particle-activation_SHARE.hiplc)
+[Download grain particle activation scene file.](https://github.com/ribponce/particula/blob/71d3cc211ec9899675288598524ac31a1e9007be/files/vex/particula_grain-particle-activation_SHARE.hiplc)
 
 
 
@@ -94,3 +94,18 @@ foreach(int pt; npts)
     }
 }
 ```
+
+
+# For Loop and Timeshift
+
+The previous example allows us to freely drape any curve, which we can expand in many different ways. For example, what if we want to copy these curves repetitively and offset their drape amount slightly, plus animate the  whole thing? I learned a similar trick from cgwiki, utilising Timeshift in combination with a For Loop. Here is the overall workflow for such setup:
+
+1. Have an animated piece of geometry that we want to copy and offset. In this particular case it’s a simple sin() function at the amount parameter we created at the wrangle above, taking $F (the current animation frame) as argument.
+2. Append a for loop, set it to fetch input, method by count and merge each iteration. Create meta import node. We can now refer to this node to access our loop information.
+3. We timeshift the input using the detail attribute from the meta node as argument, added to the current $F. We also transform it in some arbitrary direction right after using the same principle.
+
+In this case we are simply using the iteration number as ‘step’ for both operations, just for the sake of simplicity. We could definitely fit the value to a new desired range, or manipulate it however we need it.
+
+![draping-cables](https://user-images.githubusercontent.com/81909946/113509724-71de0080-9557-11eb-80c9-9553d4af4917.gif)
+
+https://github.com/ribponce/particula/blob/71d3cc211ec9899675288598524ac31a1e9007be/files/vex/particula_draping-cables_SHARE.hipnc
