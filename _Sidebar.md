@@ -1,2 +1,2 @@
 1.[Home](https://github.com/ribponce/particula/wiki)
-+ [<FirstPageName>](https://github.com/ribponce/particula/wiki/<FirstPageName>)
++ [Vex](https://github.com/ribponce/particula/wiki/Vex)
