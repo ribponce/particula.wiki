@@ -32,3 +32,23 @@ The same principle is applied to ‘activate’ particles from a grain simulatio
 [Download simple falloff example scene file.](https://github.com/ribponce/particula/blob/0cdd5ae97782f3ac3bd5b01690185a399c6e6362/particula_falloff-from-points_SHARE.hipnc)
 [Download grain particle activation scene file.](https://github.com/ribponce/particula/blob/6986c5b39e3b2ac71abe5acaa5dfada2f14eb5c7/particula_grain-particle-activation_SHARE.hiplc)
 
+# Group/delete primitives by percentage
+
+Append a Sort SOP before this to randomize the primitive numbers. Based on a slider, a certain percentage of your incoming primitives will get either deleted or grouped. By dividing the current primitive number by the total number of prims we basically order them in a range from 0 to 1. Quite simple but really handy. Run over primitives.
+
+```c#
+float del = (float)@primnum/@numprim;
+if(del<ch("amount"))
+{
+removeprim(0, @primnum, 1); //use this line to delete the prims
+//@group_del = 1; //or this to only group them
+}
+```
+
+A more direct approach would be to invert the order of the operations, and declare the threshold variable from within the if statement.
+
+```c#
+if(@primnum<=(@numprim*ch("amount"))){
+@group_del = 1;
+}
+```
