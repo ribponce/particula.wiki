@@ -29,5 +29,5 @@ The same principle is applied to ‘activate’ particles from a grain simulatio
 
 ![grains-activ](https://user-images.githubusercontent.com/81909946/113508719-d1391200-9551-11eb-9340-53fc48764837.gif)
 
-https://github.com/ribponce/particula/blob/0cdd5ae97782f3ac3bd5b01690185a399c6e6362/particula_falloff-from-points_SHARE.hipnc
+[Download simple falloff example scene file.](https://github.com/ribponce/particula/blob/0cdd5ae97782f3ac3bd5b01690185a399c6e6362/particula_falloff-from-points_SHARE.hipnc)
 
