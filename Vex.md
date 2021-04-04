@@ -2,7 +2,7 @@ Falloff from points
 
 Creating falloffs is useful in countless situations. The base for this snippet came from a presentation by Entagma, where they showcased a bunch of cool projects. Rebuilding setups and playing around with other people’s solutions are one of the best ways to learn. We run the code over points.
 
-```c++
+```c#
 int pntcnt = npoints(1);
 float accum = 0;
 for(int i=0; i<pntcnt; i++)
