@@ -14,3 +14,5 @@ for(int i=0; i<pntcnt; i++)
 }
 @Cd = set(accum, 0, accum/4);
 
+![falloff-from-particles](https://user-images.githubusercontent.com/81909946/113508638-71426b80-9551-11eb-8505-bc7f48d15560.gif)
+
