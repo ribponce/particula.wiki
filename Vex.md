@@ -30,7 +30,10 @@ The same principle is applied to ‘activate’ particles from a grain simulatio
 ![grains-activ](https://user-images.githubusercontent.com/81909946/113508719-d1391200-9551-11eb-9340-53fc48764837.gif)
 
 [Download simple falloff example scene file.](https://github.com/ribponce/particula/blob/0cdd5ae97782f3ac3bd5b01690185a399c6e6362/particula_falloff-from-points_SHARE.hipnc)
+
 [Download grain particle activation scene file.](https://github.com/ribponce/particula/blob/6986c5b39e3b2ac71abe5acaa5dfada2f14eb5c7/particula_grain-particle-activation_SHARE.hiplc)
+
+
 
 # Group/delete primitives by percentage
 
@@ -50,5 +53,37 @@ A more direct approach would be to invert the order of the operations, and decla
 ```c#
 if(@primnum<=(@numprim*ch("amount"))){
 @group_del = 1;
+}
+```
+
+
+# Densely packing circles
+
+From a post at the odforce forums, asking how to optimally pack circles from points scattered onto a surface. First approach was to solve it in VOPs, but the VEX solution later seemed to be much more elegant. In principle, we want to evaluate each point and its closest neighbour, store half of the distance between them and define that this should be the biggest radius possible for the circle copied to it. Simple way to do it is to write it to the @pscale attribute. Run it over points.
+
+```c#
+int pcloud = pcopen(0, "P", @P, chi("radius"), 2);
+vector found = pcimportbyidxv(pcloud, "P", 1);
+@pscale = length(found - @P)*.5;
+```
+
+![pack-circles](https://user-images.githubusercontent.com/81909946/113509196-879df680-9554-11eb-90d5-f60beb1cb6f0.gif)
+
+Point clouds are really interesting. We open a cloud handle for each point, set a large enough search radius, and the max amount of points to 2 (this function always counts itself, and we only want the first found point). Import by index V, since we want the position vector of that point. That *.5 is our threshold, we can make it larger if we deliberately want the circles to intersect, for example. We can also fill up the spaces more evenly tweaking the relax parameters on the Scatter. As long as we have proper normals, this will work with any geometry.
+
+![pack-circles-pig](https://user-images.githubusercontent.com/81909946/113509198-8967ba00-9554-11eb-8108-f797e8c01dfe.gif)
+
+
+# Connecting dots
+
+Say we want to add lines between points based on their distances. There are of course built-in nodes that could achieve that, such as ConnectAdjacentPieces, but depending on the situation a custom solution might be faster or even your only option. Nearpoints() stores in an integer array a list of the closest points, with the option to specify the maximum amount of points to be found. We evaluate inside a for-each loop every element of the array separately. The if condition is to avoid overlapping primitives. Great thing is that creating geometry has become easier since version 16 (maybe 16.5?). Houdini has gotten smarter and no longer requires us to explicitly add vertices beforehand. Run it over points.
+
+```c#
+int npts[] = nearpoints(0, @P, 1.5, 6);
+foreach(int pt; npts)
+{
+    if(pt >= @ptnum && pt != @ptnum){
+        addprim(0, "polyline", @ptnum, pt);
+    }
 }
 ```
